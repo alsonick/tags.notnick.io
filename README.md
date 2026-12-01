@@ -52,6 +52,8 @@ The full documentation is available at [tags.notnick.io/documentation](https://t
 
 All backend logic is written by me. I also built the first version of the user interface, which has since been redesigned by Claude Code (Opus 5.5). [Click here to read about the change](https://tags.notnick.io/changelog/site-redesign). Now that most of the core logic is in place, I'll be using AI to build new features and speed up my development workflow. All AI-generated code is reviewed before it goes into production.
 
+---
+
 ### Introduction
 
 The Lyrics Tags Generator API is a free, public API that generates SEO-optimized YouTube metadata for your lyric videos, including tags, titles, hashtags, and keywords. It is completely free and requires no API key. Send a `GET` request to one of the endpoints below and you'll receive a JSON response. All parameters are passed as query string values.
