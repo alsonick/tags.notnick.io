@@ -22,9 +22,7 @@ const downloadPolicy = () => {
   document.body.removeChild(link);
 };
 
-const SectionHeading = ({ title }: { title: string }) => (
-  <h2 className="text-xl font-bold tracking-tight">{title}</h2>
-);
+const SectionHeading = ({ title }: { title: string }) => <h2 className="text-xl font-bold tracking-tight">{title}</h2>;
 
 const Code = ({ children }: { children: React.ReactNode }) => (
   <code className="rounded bg-gray-100 px-1.5 py-0.5 font-mono text-base dark:bg-neutral-800">{children}</code>
@@ -49,7 +47,7 @@ export default function PrivacyPolicy() {
               </p>
               <span className="text-gray-300 dark:text-neutral-700">•</span>
               <p>
-                Last Updated: <span className="font-medium text-gray-800 dark:text-gray-200">28 Oct 2025</span>
+                Last Updated: <span className="font-medium text-gray-800 dark:text-gray-200">20 Dec 2025</span>
               </p>
             </div>
             <Button title="Download" variant="secondary" onClick={downloadPolicy}>
@@ -59,11 +57,7 @@ export default function PrivacyPolicy() {
         </PageHeader>
         <div className="text-gray-700 dark:text-gray-300 leading-relaxed mt-8">
           Thank you for visiting{' '}
-          <Link
-            className="link"
-            href="https://tags.notnick.io"
-            title="tags.notnick.io"
-          >
+          <Link className="link" href="https://tags.notnick.io" title="tags.notnick.io">
             tags.notnick.io
           </Link>{' '}
           (Lyrics Tags Generator) (<b>“we”</b>, <b>“our”</b>, or <b>“us”</b>). Your privacy matters to us. This Privacy
@@ -78,11 +72,7 @@ export default function PrivacyPolicy() {
             <p>
               We do however log generated metadata, If you do not wish to have your generated metadata logged then set
               the <Code>log</Code> query to <Code>false</Code>. If you'd like access to logged data then please{' '}
-              <Link
-                className="link"
-                href="mailto:hi@notnick.io"
-                title="contact me"
-              >
+              <Link className="link" href="mailto:hi@notnick.io" title="contact me">
                 contact me
               </Link>{' '}
               for more information.
@@ -107,7 +97,7 @@ export default function PrivacyPolicy() {
           <div className="mt-3 leading-relaxed text-gray-700 dark:text-gray-300">
             <p>
               This Privacy Policy may be updated or revised from time to time to reflect changes in our practices,
-              technology, legal requirements, or for other operational reasons. When we make changes, we will update the{" "}
+              technology, legal requirements, or for other operational reasons. When we make changes, we will update the{' '}
               <b>“Effective Date”</b> at the top of this page to indicate when those changes take effect. We encourage
               you to review this Privacy Policy periodically to stay informed about how we are protecting your
               information and improving our services.
@@ -120,12 +110,7 @@ export default function PrivacyPolicy() {
             <p className="mb-4">For any questions about this Privacy Policy, feel free to reach out:</p>
             <p>
               Contact:{' '}
-              <Link
-                className="link"
-                href="mailto:hi@notnick.io"
-                title="hi@notnick.io"
-                target="_blank"
-              >
+              <Link className="link" href="mailto:hi@notnick.io" title="hi@notnick.io" target="_blank">
                 hi@notnick.io
               </Link>
             </p>
