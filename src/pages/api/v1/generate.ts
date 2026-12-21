@@ -61,6 +61,15 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
   const title: string = (req.query.title as string) || 'none';
   const log: string = (req.query.log as string) || 'true';
 
+  // The artist is required. It falls back to 'none' when it's missing, so bots hitting the bare
+  // endpoint have to be rejected here, before anything gets generated or logged to Discord.
+  if (['', 'none'].includes(artist.trim().toLowerCase())) {
+    return res.status(400).json({
+      error: error.message.provideArtist,
+      success: false,
+    });
+  }
+
   // Check if the artist field ends with ",-" which means the title wasn't provided.
   if (/,-$/.test(artist)) {
     return res.status(400).json({
