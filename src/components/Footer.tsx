@@ -29,7 +29,7 @@ const FOOTER_COLUMNS: { heading: string; links: FooterLink[] }[] = [
     heading: 'Developers',
     links: [
       { label: 'Documentation', href: '/documentation' },
-      { label: 'API Endpoints', href: '/documentation#endpoints' },
+      { label: 'Endpoints', href: '/documentation#endpoints' },
       { label: 'Discord Bot', href: '/documentation#discord-bot' },
     ],
   },
