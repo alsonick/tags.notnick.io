@@ -4,14 +4,14 @@ import { FiArrowUp } from 'react-icons/fi';
 import { useEffect, useState } from 'react';
 import { cn } from '@/lib/utils';
 
-export interface DocsSection {
+export interface SidebarSection {
   id: string;
   label: string;
   // Sections sharing a group are listed under one heading.
   group: string;
 }
 
-export const DocsSidebar = ({ sections }: { sections: DocsSection[] }) => {
+export const SectionSidebar = ({ sections }: { sections: SidebarSection[] }) => {
   const [active, setActive] = useState<string | undefined>(sections[0]?.id);
 
   useEffect(() => {
@@ -23,8 +23,9 @@ export const DocsSidebar = ({ sections }: { sections: DocsSection[] }) => {
           }
         });
       },
-      // Trigger when a section's heading reaches just below the fixed nav.
-      { rootMargin: '-128px 0px -70% 0px', threshold: 0 }
+      // Trigger when a section's heading reaches just below the fixed nav. Starts slightly below the
+      // 128px scroll offset so the section above, which ends right there, doesn't count as visible.
+      { rootMargin: '-136px 0px -70% 0px', threshold: 0 }
     );
 
     sections.forEach((section) => {
@@ -35,7 +36,7 @@ export const DocsSidebar = ({ sections }: { sections: DocsSection[] }) => {
     return () => observer.disconnect();
   }, [sections]);
 
-  const groups = sections.reduce<{ name: string; sections: DocsSection[] }[]>((acc, section) => {
+  const groups = sections.reduce<{ name: string; sections: SidebarSection[] }[]>((acc, section) => {
     const last = acc[acc.length - 1];
     if (last && last.name === section.group) last.sections.push(section);
     else acc.push({ name: section.group, sections: [section] });
@@ -43,11 +44,11 @@ export const DocsSidebar = ({ sections }: { sections: DocsSection[] }) => {
   }, []);
 
   return (
-    <aside className="sticky top-32 hidden h-fit w-56 shrink-0 xl:block">
+    <aside className="sticky top-32 hidden h-fit max-h-[calc(100vh-10rem)] w-56 shrink-0 overflow-y-auto xl:block">
       <div className="flex flex-col gap-6">
         {groups.map((group) => (
           <div key={group.name}>
-            <p className="mb-2 text-xs font-semibold uppercase tracking-wider text-gray-400 dark:text-gray-500">
+            <p className="mb-2 text-sm font-semibold uppercase tracking-wider text-gray-400 dark:text-gray-500">
               {group.name}
             </p>
             <nav className="flex flex-col border-l border-gray-200 dark:border-neutral-800">
@@ -55,8 +56,9 @@ export const DocsSidebar = ({ sections }: { sections: DocsSection[] }) => {
                 <a
                   key={section.id}
                   href={`#${section.id}`}
+                  onClick={() => setActive(section.id)}
                   className={cn(
-                    '-ml-px border-l-2 py-1.5 pl-4 text-base transition-colors',
+                    '-ml-px border-l-2 py-1.5 pl-4 text-sm transition-colors',
                     active === section.id
                       ? 'border-brand-500 font-medium text-brand-700 dark:text-brand-400'
                       : 'border-transparent text-gray-500 hover:border-gray-300 hover:text-gray-900 dark:text-gray-400 dark:hover:border-neutral-600 dark:hover:text-gray-100'
@@ -69,7 +71,7 @@ export const DocsSidebar = ({ sections }: { sections: DocsSection[] }) => {
           </div>
         ))}
       </div>
-      <div className="mt-8 border-t pt-5 text-base">
+      <div className="mt-8 border-t pt-5 text-sm">
         <a
           href="#top"
           onClick={(e) => {

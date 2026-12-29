@@ -130,7 +130,7 @@ export const FeedbackModal = ({ open, onOpenChange }: Props) => {
                   />
                 </div>
                 {showEmailError ? (
-                  <span className="text-base text-red-600 dark:text-red-400">Enter a valid email address.</span>
+                  <span className="text-sm text-red-600 dark:text-red-400">Enter a valid email address.</span>
                 ) : null}
               </label>
 
@@ -162,7 +162,7 @@ export const FeedbackModal = ({ open, onOpenChange }: Props) => {
                   className={cn(fieldClassName, 'h-auto resize-none py-2.5')}
                 />
                 <div className="flex items-center justify-between">
-                  <span className="text-xs text-gray-400 dark:text-neutral-500">
+                  <span className="text-sm text-gray-400 dark:text-neutral-500">
                     <kbd className="font-sans">⌘/Ctrl</kbd> + <kbd className="font-sans">Enter</kbd> to send
                   </span>
                   <CharacterLimit count={body.length} limit={FEEDBACK_BODY_CHARACTER_LIMIT} />

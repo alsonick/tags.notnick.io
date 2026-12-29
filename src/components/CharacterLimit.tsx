@@ -17,7 +17,7 @@ export const CharacterLimit = (props: Props) => {
   const label = (
     <p
       className={cn(
-        'text-xs tabular-nums shrink-0',
+        'text-sm tabular-nums shrink-0',
         over ? 'text-red-500 font-medium' : 'text-gray-500 dark:text-gray-400',
         !props.bar && props.className
       )}

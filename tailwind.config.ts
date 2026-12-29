@@ -8,6 +8,8 @@ export default {
     "./src/components/**/*.{js,ts,jsx,tsx,mdx}",
     "./src/app/**/*.{js,ts,jsx,tsx,mdx}",
   ],
+  // Type scale: 6xl home hero (22px tagline), 4xl page titles, 2xl section headings, lg sub-headings and intros,
+  // base body and controls, sm labels and secondary text, xs badges only.
   theme: {
     extend: {
       colors: {

@@ -42,7 +42,7 @@ export const HashtagsSection = (props: Props) => {
         {props.hashtags.map((hashtag) => (
           <p
             key={hashtag}
-            className="rounded-full bg-brand-50 px-3 py-1 text-base font-medium text-brand-800 dark:bg-brand-500/10 dark:text-brand-400"
+            className="rounded-lg bg-brand-50 px-3 py-1 text-base font-medium text-brand-800 dark:bg-brand-500/10 dark:text-brand-400"
           >
             #{hashtag}
           </p>

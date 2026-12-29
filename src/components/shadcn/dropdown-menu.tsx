@@ -154,7 +154,7 @@ function DropdownMenuLabel({
     <DropdownMenuPrimitive.Label
       data-slot="dropdown-menu-label"
       data-inset={inset}
-      className={cn('px-1.5 py-1 text-xs font-medium text-muted-foreground', inset && 'pl-7', className)}
+      className={cn('px-1.5 py-1 text-sm font-medium text-muted-foreground', inset && 'pl-7', className)}
       {...props}
     />
   );
@@ -174,7 +174,7 @@ function DropdownMenuShortcut({ className, ...props }: React.ComponentProps<'spa
   return (
     <span
       data-slot="dropdown-menu-shortcut"
-      className={cn('ml-auto text-xs tracking-widest text-muted-foreground', className)}
+      className={cn('ml-auto text-sm tracking-widest text-muted-foreground', className)}
       {...props}
     />
   );

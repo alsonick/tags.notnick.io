@@ -26,7 +26,7 @@ export const WhatToProvide = (props: { endpoint: 'generate' | 'length' }) => {
                 {row.map((value, index) =>
                   value.list ? (
                     <TdElement key={index} col={index} params={PARAMS}>
-                      <p className="mb-2 text-xs text-gray-500 dark:text-gray-400">Accepted values:</p>
+                      <p className="mb-2 text-sm text-gray-500 dark:text-gray-400">Accepted values:</p>
                       <div className="flex flex-wrap gap-1.5">
                         {value.list.map((val) => (
                           <Badge key={val} variant="secondary">

@@ -17,10 +17,7 @@ export default function Genre() {
       <NoSupportedSizeScreenMessage />
       <Nav />
       <MainWrapper>
-        <PageHeader
-          title={seo.page.genre.heading}
-          description="All supported genres. Picking one adds a few genre tags to the generated set."
-        />
+        <PageHeader title={seo.page.genre.heading} />
         <div className="grid gap-4 mt-8 grid-cols-2 mb-auto">
           {GENRE_LIST.map((genre) => {
             const tags = genreTags(genre.slug);
@@ -29,7 +26,7 @@ export default function Genre() {
               <section className="surface p-5" key={genre.slug}>
                 <div className="flex items-center justify-between gap-4">
                   <h2 className="font-semibold text-black dark:text-white">{genre.name}</h2>
-                  <span className="text-base tabular-nums text-gray-500 dark:text-gray-400">
+                  <span className="text-sm tabular-nums text-gray-500 dark:text-gray-400">
                     {tags.length ? `+${tags.length} tags` : 'No extra tags'}
                   </span>
                 </div>

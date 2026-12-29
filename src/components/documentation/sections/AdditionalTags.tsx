@@ -43,7 +43,7 @@ export const AdditionalTags = () => {
             <Tag key={additionalChristmasTag} tag={additionalChristmasTag} deletable={false} highlighted />
           ))}
         </div>
-        <p className="mt-3 flex items-center gap-2 text-xs text-gray-500 dark:text-gray-400">
+        <p className="mt-3 flex items-center gap-2 text-sm text-gray-500 dark:text-gray-400">
           <span className="h-2.5 w-2.5 rounded-sm border border-brand-200 bg-brand-50 dark:border-brand-900 dark:bg-brand-500/10" />
           Added by the <code className="font-mono">\christmas</code> flag
         </p>
