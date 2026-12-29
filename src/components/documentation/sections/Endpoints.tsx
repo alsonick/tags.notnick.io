@@ -307,13 +307,13 @@ export const Endpoints = () => {
                     </a>
                   </div>
                   <div>
-                    <p className="mb-2 text-xs font-semibold uppercase tracking-wider text-gray-400 dark:text-gray-500">
+                    <p className="mb-2 text-sm font-semibold uppercase tracking-wider text-gray-400 dark:text-gray-500">
                       Example request
                     </p>
                     <CodeBlock tabs={example.request} />
                   </div>
                   <div>
-                    <p className="mb-2 text-xs font-semibold uppercase tracking-wider text-gray-400 dark:text-gray-500">
+                    <p className="mb-2 text-sm font-semibold uppercase tracking-wider text-gray-400 dark:text-gray-500">
                       Example response
                     </p>
                     <CodeBlock language="json" code={example.response} maxHeight={420} />

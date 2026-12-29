@@ -59,9 +59,18 @@ const DEV_TOOLS_STORAGE_KEY = 'dev-tools-settings';
 const kbdClassName =
   'inline-block rounded-md border bg-white px-1.5 font-sans text-base font-medium leading-6 text-gray-700 shadow-sm dark:bg-neutral-900 dark:text-gray-300';
 
+// Widths of the placeholder tags behind the "No tags yet" message, row by row.
+const EMPTY_STATE_TAG_ROWS = [
+  [150, 230, 120, 190, 260, 140],
+  [210, 130, 250, 160, 110, 240],
+  [120, 260, 170, 220, 150, 190],
+  [240, 150, 200, 120, 270, 130],
+  [170, 220, 130, 250, 140, 210],
+];
+
 // Helper text shown under each form field.
 const helperClassName =
-  'text-xs text-gray-500 dark:text-gray-400 [&_b]:font-semibold [&_b]:text-gray-700 dark:[&_b]:text-gray-300';
+  'text-sm text-gray-500 dark:text-gray-400 [&_b]:font-semibold [&_b]:text-gray-700 dark:[&_b]:text-gray-300';
 
 export default function Home() {
   const [showCustomFormatStringTemplateSection, setShowCustomFormatStringTemplateSection] = useState(false);
@@ -593,7 +602,7 @@ export default function Home() {
       <MainWrapper>
         <div className="mb-auto">
           <Header />
-          <form onSubmit={submit} className="surface flex flex-col mt-10 p-6">
+          <form onSubmit={submit} className="surface flex flex-col mt-12 p-6">
             <div className="grid grid-cols-2 gap-x-6 gap-y-6">
               <section className="flex flex-col w-full">
                 <Step step={1} text="Song" required />
@@ -803,7 +812,7 @@ export default function Home() {
               <div className="flex items-center gap-2">
                 <FiTool className="text-gray-500 dark:text-gray-400" />
                 <p className="text-base font-semibold text-black dark:text-white">Developer tools</p>
-                <span className="rounded-full bg-brand-100 px-1.5 py-px text-[10px] font-semibold uppercase tracking-wide text-brand-800 dark:bg-brand-500/15 dark:text-brand-400">
+                <span className="rounded bg-brand-100 px-1.5 py-px text-xs font-semibold uppercase tracking-wide text-brand-800 dark:bg-brand-500/15 dark:text-brand-400">
                   {environmentModeSetting}
                 </span>
               </div>
@@ -845,7 +854,7 @@ export default function Home() {
               {tags.length > 0 ? (
                 <div className="surface mt-6 overflow-hidden">
                   <div className="flex items-center justify-between gap-4 border-b px-5 py-4">
-                    <h2 className="text-xl font-medium text-gray-500 dark:text-gray-400">
+                    <h2 className="text-lg font-medium text-gray-500 dark:text-gray-400">
                       <i className="text-black dark:text-white">{data?.title}</i> by{' '}
                       <b className="text-black dark:text-white">{data?.artist}</b>
                     </h2>
@@ -956,26 +965,47 @@ export default function Home() {
                   </div>
                 </div>
               ) : (
-                <div className="mt-6 flex flex-col items-center rounded-xl border border-dashed px-6 py-14 text-center">
-                  <div className="flex h-11 w-11 items-center justify-center rounded-xl border bg-background shadow-sm">
-                    <FiTag className="text-lg text-gray-500 dark:text-gray-400" />
+                <div className="surface relative mt-6 overflow-hidden px-6 py-14 text-center">
+                  {/* Faint tag outlines hinting at the result, faded out behind the message. */}
+                  <div
+                    className="pointer-events-none absolute inset-0 flex flex-col justify-center gap-3.5 [mask-image:radial-gradient(ellipse_at_center,transparent_40%,black_100%)]"
+                    aria-hidden="true"
+                  >
+                    {EMPTY_STATE_TAG_ROWS.map((row, index) => (
+                      <div className="flex justify-center gap-3.5" key={index}>
+                        {row.map((width, tagIndex) => (
+                          <div
+                            className="flex h-9 shrink-0 items-center rounded-lg border px-3"
+                            style={{ width }}
+                            key={tagIndex}
+                          >
+                            <div className="h-2 w-full rounded bg-gray-100 dark:bg-neutral-800" />
+                          </div>
+                        ))}
+                      </div>
+                    ))}
                   </div>
-                  <h3 className="mt-4 text-base font-semibold text-black dark:text-white">No tags yet</h3>
-                  <p className="mt-1 max-w-md text-base text-gray-500 dark:text-gray-400">
-                    Click the <b className="font-semibold text-gray-700 dark:text-gray-300">"Generate"</b> button to{' '}
-                    <br />
-                    generate your metadata.
-                  </p>
+                  <div className="relative flex flex-col items-center">
+                    <div className="flex h-11 w-11 items-center justify-center rounded-lg bg-brand-100 text-brand-700 dark:bg-brand-500/15 dark:text-brand-400">
+                      <FiTag className="text-xl" />
+                    </div>
+                    <h3 className="mt-4 text-lg font-semibold text-black dark:text-white">No tags yet</h3>
+                    <p className="mt-1 max-w-sm text-balance text-base text-gray-500 dark:text-gray-400">
+                      Enter a song and click{' '}
+                      <b className="font-semibold text-gray-700 dark:text-gray-300">Generate</b> to get your tags,
+                      titles and hashtags.
+                    </p>
+                  </div>
                 </div>
               )}
               {tags.length && displayResponse && devViewEnabled ? (
-                <p className="text-xs ml-auto mt-2 font-mono text-gray-400 dark:text-gray-500">
+                <p className="text-sm ml-auto mt-2 font-mono text-gray-400 dark:text-gray-500">
                   Response: {data?.responseId}
                 </p>
               ) : null}
               {tags.length && showJSONView && devViewEnabled ? (
                 <div className="mt-4 rounded-xl border bg-gray-50 p-4 dark:bg-neutral-900/50">
-                  <p className="whitespace-normal break-all font-mono text-xs leading-relaxed text-gray-700 dark:text-gray-300">
+                  <p className="whitespace-normal break-all font-mono text-sm leading-relaxed text-gray-700 dark:text-gray-300">
                     {JSON.stringify(data)}
                   </p>
                 </div>

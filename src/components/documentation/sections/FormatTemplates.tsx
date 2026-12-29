@@ -29,7 +29,7 @@ const FormatAccordion = ({ formats }: { formats: TemplateStringFormatList[] }) =
             </Link>
             {format.formats.map((entry) => (
               <div key={entry.constraint}>
-                <p className="mb-1.5 font-mono text-xs text-gray-500 dark:text-gray-400">{entry.constraint}</p>
+                <p className="mb-1.5 font-mono text-sm text-gray-500 dark:text-gray-400">{entry.constraint}</p>
                 <CodeBlock language="template" code={entry.template} />
               </div>
             ))}

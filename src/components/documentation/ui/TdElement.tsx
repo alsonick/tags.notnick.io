@@ -12,19 +12,19 @@ export const TdElement = (props: { children: React.ReactNode; col: number; param
 
   if (NAME_COLUMNS.includes(column)) {
     content = (
-      <code className="font-mono text-[13px] font-semibold text-gray-900 dark:text-gray-100">{props.children}</code>
+      <code className="font-mono text-sm font-semibold text-gray-900 dark:text-gray-100">{props.children}</code>
     );
   } else if (column === 'Required') {
     content =
       props.children === 'Yes' ? (
-        <span className="rounded-full bg-amber-100 px-2 py-0.5 text-[11px] font-semibold text-amber-700 dark:bg-amber-500/15 dark:text-amber-400">
+        <span className="rounded bg-amber-100 px-2 py-0.5 text-xs font-semibold text-amber-700 dark:bg-amber-500/15 dark:text-amber-400">
           Required
         </span>
       ) : (
-        <span className="text-xs text-gray-400 dark:text-gray-500">Optional</span>
+        <span className="text-sm text-gray-400 dark:text-gray-500">Optional</span>
       );
   } else if (column === 'Default') {
-    content = <code className="font-mono text-[13px] text-gray-500 dark:text-gray-400">{props.children}</code>;
+    content = <code className="font-mono text-sm text-gray-500 dark:text-gray-400">{props.children}</code>;
   }
 
   return (

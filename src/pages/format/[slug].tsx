@@ -80,12 +80,12 @@ const Slug: NextPage<{ slug: string }> = ({ slug }) => {
                         <h2 className="font-semibold text-black dark:text-white">
                           {describeConstraint(format.constraint)}
                         </h2>
-                        <p className="mt-0.5 truncate font-mono text-base text-gray-500 dark:text-gray-400">
+                        <p className="mt-0.5 truncate font-mono text-sm text-gray-500 dark:text-gray-400">
                           {format.constraint}
                         </p>
                       </div>
                       <div className="flex shrink-0 items-center gap-3">
-                        <span className="text-base tabular-nums text-gray-500 dark:text-gray-400">
+                        <span className="text-sm tabular-nums text-gray-500 dark:text-gray-400">
                           {patterns.length} tags
                         </span>
                         <Button

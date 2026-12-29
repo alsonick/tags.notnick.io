@@ -26,7 +26,7 @@ const FormatCard = ({ format }: { format: FormatList }) => {
         <h2 className="font-semibold text-black dark:text-white">{format.name}</h2>
         <FiArrowRight className="text-gray-400 transition-transform group-hover:translate-x-0.5 group-hover:text-black dark:group-hover:text-white" />
       </div>
-      <p className="mt-0.5 text-base text-gray-500 dark:text-gray-400">
+      <p className="mt-0.5 text-sm text-gray-500 dark:text-gray-400">
         {templates.length} {templates.length === 1 ? 'template' : 'templates'}
       </p>
     </Link>
@@ -40,16 +40,13 @@ export default function Format() {
       <NoSupportedSizeScreenMessage />
       <Nav />
       <MainWrapper>
-        <PageHeader
-          title={seo.page.format.heading}
-          description="Our format string templates for all the supported formats."
-        />
+        <PageHeader title={seo.page.format.heading} />
         <div className="grid gap-4 mt-8 grid-cols-2">
           {FORMAT_LIST.filter((format) => !ADDITIONAL_FORMATS.includes(format.slug)).map((format) => (
             <FormatCard format={format} key={format.slug} />
           ))}
         </div>
-        <h2 className="text-xl font-bold tracking-tight mt-14">Additional Format Templates</h2>
+        <h2 className="text-2xl font-bold tracking-tight mt-14">Additional Format Templates</h2>
         <p className="mt-1 mb-5 text-gray-600 dark:text-gray-400">
           Seasonal tags added on top of any format when you append a flag like{' '}
           <code className="rounded bg-gray-100 px-1.5 py-0.5 font-mono text-base dark:bg-neutral-800">\christmas</code>{' '}

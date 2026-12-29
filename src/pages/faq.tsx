@@ -87,10 +87,7 @@ export default function FAQ() {
       <NoSupportedSizeScreenMessage />
       <Nav />
       <MainWrapper>
-        <PageHeader
-          title={seo.page.faq.heading}
-          description="Answers to common questions about Lyrics Tags Generator."
-        />
+        <PageHeader title={seo.page.faq.heading} />
         <div className="mt-8 mb-auto">
           <Accordion type="multiple" defaultValue={['api']} className="surface px-6">
             <AccordionItem value="api">
@@ -252,7 +249,7 @@ export default function FAQ() {
           </Accordion>
           <div className="surface mt-6 flex items-center justify-between gap-6 bg-gray-50/70 p-6 dark:bg-neutral-900/50">
             <div>
-              <h2 className="font-semibold text-black dark:text-white">Still have questions?</h2>
+              <h2 className="text-lg font-semibold text-black dark:text-white">Still have questions?</h2>
               <p className="mt-1 text-base text-gray-600 dark:text-gray-400">
                 Reach out to me and I&apos;ll get back to you shortly.
               </p>

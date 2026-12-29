@@ -29,12 +29,12 @@ export const ChangelogMarkdown = ({ content }: { content: string }) => {
     <ReactMarkdown
       components={{
         h2: ({ children }) => (
-          <h2 className="flex items-center text-xl font-semibold text-black dark:text-white mt-10 first:mt-0">
+          <h2 className="flex items-center text-lg font-semibold text-black dark:text-white mt-10 first:mt-0">
             <SectionIcon heading={textFromChildren(children)} />
             {children}
           </h2>
         ),
-        h3: ({ children }) => <h3 className="text-lg font-semibold text-black dark:text-white mt-6 ml-12">{children}</h3>,
+        h3: ({ children }) => <h3 className="text-base font-semibold text-black dark:text-white mt-6 ml-12">{children}</h3>,
         p: ({ children }) => <p className="mt-4">{children}</p>,
         ul: ({ children }) => <ul className="list-disc mt-3 ml-16">{children}</ul>,
         ol: ({ children }) => <ol className="list-decimal mt-3 ml-16">{children}</ol>,

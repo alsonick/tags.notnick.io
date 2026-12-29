@@ -22,7 +22,7 @@ const downloadPolicy = () => {
   document.body.removeChild(link);
 };
 
-const SectionHeading = ({ title }: { title: string }) => <h2 className="text-xl font-bold tracking-tight">{title}</h2>;
+const SectionHeading = ({ title }: { title: string }) => <h2 className="text-2xl font-bold tracking-tight">{title}</h2>;
 
 const Code = ({ children }: { children: React.ReactNode }) => (
   <code className="rounded bg-gray-100 px-1.5 py-0.5 font-mono text-base dark:bg-neutral-800">{children}</code>
@@ -41,7 +41,7 @@ export default function PrivacyPolicy() {
       <MainWrapper>
         <PageHeader title={seo.page.privacyPolicy.heading}>
           <div className="mt-4 flex items-center justify-between gap-4">
-            <div className="flex items-center gap-3 text-base text-gray-500 dark:text-gray-400">
+            <div className="flex items-center gap-3 text-sm text-gray-500 dark:text-gray-400">
               <p>
                 Effective Date: <span className="font-medium text-gray-800 dark:text-gray-200">11 May 2025</span>
               </p>

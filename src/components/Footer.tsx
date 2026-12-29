@@ -55,7 +55,7 @@ const SOCIAL_LINKS = [
 ];
 
 const columnLinkClassName =
-  'group flex w-fit items-center whitespace-nowrap text-base text-gray-600 transition-colors hover:text-black dark:text-gray-400 dark:hover:text-white';
+  'group flex w-fit items-center whitespace-nowrap text-sm text-gray-600 transition-colors hover:text-black dark:text-gray-400 dark:hover:text-white';
 
 export const Footer = () => {
   const [feedbackOpen, setFeedbackOpen] = useState(false);
@@ -79,7 +79,7 @@ export const Footer = () => {
                 key={label}
                 href={href}
               >
-                <Icon className="text-[15px]" />
+                <Icon className="text-base" />
               </Link>
             ))}
           </div>
@@ -87,7 +87,7 @@ export const Footer = () => {
         <div className="flex gap-16">
           {FOOTER_COLUMNS.map(({ heading, links }) => (
             <div key={heading}>
-              <p className="text-xs font-semibold uppercase tracking-wider text-gray-400 dark:text-gray-500">
+              <p className="text-sm font-semibold uppercase tracking-wider text-gray-400 dark:text-gray-500">
                 {heading}
               </p>
               <ul className="mt-4 flex flex-col gap-2.5">
@@ -101,7 +101,7 @@ export const Footer = () => {
                       <Link className={columnLinkClassName} target={external ? '_blank' : undefined} href={href ?? '/'}>
                         {label}
                         {external ? (
-                          <FiArrowUpRight className="ml-0.5 text-sm opacity-60 transition-transform group-hover:-translate-y-px group-hover:translate-x-px" />
+                          <FiArrowUpRight className="ml-0.5 text-xs opacity-60 transition-transform group-hover:-translate-y-px group-hover:translate-x-px" />
                         ) : null}
                       </Link>
                     )}

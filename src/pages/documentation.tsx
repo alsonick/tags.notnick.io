@@ -2,7 +2,7 @@ import { CustomStringTemplate } from '@/components/documentation/sections/Custom
 import { NoSupportedSizeScreenMessage } from '@/components/NoSupportedSizeScreenMessage';
 import { DocumentationSection } from '@/components/documentation/DocumentationSection';
 import { AdditionalTags } from '@/components/documentation/sections/AdditionalTags';
-import { DocsSidebar, DocsSection } from '@/components/documentation/DocsSidebar';
+import { SectionSidebar, SidebarSection } from '@/components/SectionSidebar';
 import { DiscordBot } from '@/components/documentation/sections/DiscordBot';
 import { FormatTemplates } from '@/components/documentation/sections/FormatTemplates';
 import { Endpoints } from '@/components/documentation/sections/Endpoints';
@@ -11,6 +11,7 @@ import { FiArrowRight, FiCode, FiEdit3, FiMail, FiServer, FiSliders, FiUnlock } 
 import { CodeBlock } from '@/components/documentation/ui/CodeBlock';
 import { buttonVariants } from '@/components/Button';
 import { FaDiscord } from 'react-icons/fa6';
+import { InfoCards } from '@/components/InfoCards';
 import { Container } from '@/components/Container';
 import { Badge } from '@/components/shadcn/badge';
 import { Footer } from '@/components/Footer';
@@ -19,7 +20,7 @@ import { Seo } from '@/components/Seo';
 import { seo } from '@/lib/seo/seo';
 import Link from 'next/link';
 
-const SECTIONS: DocsSection[] = [
+const SECTIONS: SidebarSection[] = [
   { id: 'introduction', label: 'Introduction', group: 'Get started' },
   { id: 'endpoints', label: 'Endpoints', group: 'Get started' },
   { id: 'generate-parameters', label: 'Generate Parameters', group: 'API reference' },
@@ -80,27 +81,14 @@ export default function Documentation() {
       <Nav />
       <main className="hidden h-full w-[72rem] flex-col px-2 pt-32 xl:flex">
         <div className="mb-auto flex items-start gap-12">
-          <DocsSidebar sections={SECTIONS} />
+          <SectionSidebar sections={SECTIONS} />
           <div className="min-w-0 flex-1">
             <header className="border-b border-gray-100 dark:border-neutral-800 pb-8">
               <h1 className="text-4xl font-black tracking-tight text-gray-900 dark:text-gray-100">
                 {seo.page.documentation.heading}
               </h1>
-              <p className="mt-3 max-w-2xl text-lg text-gray-700 dark:text-gray-300">
-                A free, public API that generates SEO-optimized YouTube metadata for your lyric videos, including tags,
-                titles, hashtags, and keywords.
-              </p>
-              <div className="mt-6 grid grid-cols-3 gap-4">
-                {INFO_CARDS.map(({ icon: Icon, label, value }) => (
-                  <div key={label} className="surface p-4">
-                    <div className="flex items-center gap-2 text-gray-400 dark:text-gray-500">
-                      <Icon className="text-base" />
-                      <span className="text-xs font-semibold uppercase tracking-wider">{label}</span>
-                    </div>
-                    <p className="mt-1.5 font-mono text-base font-medium text-gray-900 dark:text-gray-100">{value}</p>
-                  </div>
-                ))}
-              </div>
+
+              <InfoCards cards={INFO_CARDS} />
             </header>
 
             <DocumentationSection
@@ -112,7 +100,7 @@ export default function Documentation() {
                 <Badge variant={'secondary'}>GET</Badge> request to one of the endpoints below and you'll receive a JSON
                 response. All parameters are passed as query string values.
               </p>
-              <p className="mt-8 mb-3 text-xs font-semibold uppercase tracking-wider text-gray-400 dark:text-gray-500">
+              <p className="mt-8 mb-3 text-sm font-semibold uppercase tracking-wider text-gray-400 dark:text-gray-500">
                 Quick start
               </p>
               <CodeBlock tabs={[{ label: 'cURL', code: QUICK_START }]} />
