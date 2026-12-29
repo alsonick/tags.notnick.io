@@ -24,7 +24,7 @@ interface Props {
 const TOKEN_PATTERNS: Record<string, RegExp> = {
   template: /(\{[a-zA-Z0-9]+\})/g,
   json: /("(?:[^"\\]|\\[\s\S])*"(?=\s*:))|("(?:[^"\\]|\\[\s\S])*")|\b(true|false|null|-?\d+(?:\.\d+)?)\b/g,
-  code: /("(?:[^"\\]|\\[\s\S])*"|`(?:[^`\\]|\\[\s\S])*`)|\b(const|let|await|new|return|curl)\b|\b(true|false|null)\b/g,
+  code: /("(?:[^"\\]|\\[\s\S])*"|`(?:[^`\\]|\\[\s\S])*`)|\b(const|let|await|new|return|curl|import|package|func|var|if|defer|use|fn)\b|\b(true|false|null|nil)\b/g,
 };
 
 // Darker shades in light mode, lighter ones on the dark background.

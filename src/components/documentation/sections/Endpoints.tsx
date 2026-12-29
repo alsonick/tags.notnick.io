@@ -39,6 +39,86 @@ const res = await fetch(
 
 const data = await res.json();`,
       },
+      {
+        label: 'Python',
+        code: `# pip install requests
+import requests
+
+params = {
+    "artist": "Rex Orange County - Pluto Projector",
+    "format": "lyrics",
+}
+
+res = requests.get("https://tags.notnick.io/api/v1/generate", params=params)
+data = res.json()
+
+print(data)`,
+      },
+      {
+        label: 'Go',
+        code: `package main
+
+import (
+    "encoding/json"
+    "fmt"
+    "log"
+    "net/http"
+    "net/url"
+)
+
+func main() {
+    params := url.Values{}
+    params.Set("artist", "Rex Orange County - Pluto Projector")
+    params.Set("format", "lyrics")
+
+    res, err := http.Get("https://tags.notnick.io/api/v1/generate?" + params.Encode())
+    if err != nil {
+        log.Fatal(err)
+    }
+    defer res.Body.Close()
+
+    var data map[string]any
+    if err := json.NewDecoder(res.Body).Decode(&data); err != nil {
+        log.Fatal(err)
+    }
+
+    fmt.Println(data)
+}`,
+      },
+      {
+        label: 'Rust',
+        code: `// cargo add reqwest --features blocking,json,query
+// cargo add serde_json
+use serde_json::Value;
+
+fn main() -> Result<(), reqwest::Error> {
+    let data: Value = reqwest::blocking::Client::new()
+        .get("https://tags.notnick.io/api/v1/generate")
+        .query(&[
+            ("artist", "Rex Orange County - Pluto Projector"),
+            ("format", "lyrics"),
+        ])
+        .send()?
+        .json()?;
+
+    println!("{data:#}");
+    Ok(())
+}`,
+      },
+      {
+        label: 'Elixir',
+        code: `Mix.install([:req])
+
+params = [
+  artist: "Rex Orange County - Pluto Projector",
+  format: "lyrics"
+]
+
+res = Req.get!("https://tags.notnick.io/api/v1/generate", params: params)
+data = res.body
+
+IO.inspect(data)`,
+      },
     ],
     response: `{
   "success": true,
@@ -92,6 +172,82 @@ const res = await fetch(
 );
 
 const data = await res.json();`,
+      },
+      {
+        label: 'Python',
+        code: `# pip install requests
+import requests
+
+params = {
+    "tags": "pluto projector lyrics,lyrics pluto projector",
+}
+
+res = requests.get("https://tags.notnick.io/api/v1/length", params=params)
+data = res.json()
+
+print(data)`,
+      },
+      {
+        label: 'Go',
+        code: `package main
+
+import (
+    "encoding/json"
+    "fmt"
+    "log"
+    "net/http"
+    "net/url"
+)
+
+func main() {
+    params := url.Values{}
+    params.Set("tags", "pluto projector lyrics,lyrics pluto projector")
+
+    res, err := http.Get("https://tags.notnick.io/api/v1/length?" + params.Encode())
+    if err != nil {
+        log.Fatal(err)
+    }
+    defer res.Body.Close()
+
+    var data map[string]any
+    if err := json.NewDecoder(res.Body).Decode(&data); err != nil {
+        log.Fatal(err)
+    }
+
+    fmt.Println(data)
+}`,
+      },
+      {
+        label: 'Rust',
+        code: `// cargo add reqwest --features blocking,json,query
+// cargo add serde_json
+use serde_json::Value;
+
+fn main() -> Result<(), reqwest::Error> {
+    let data: Value = reqwest::blocking::Client::new()
+        .get("https://tags.notnick.io/api/v1/length")
+        .query(&[
+            ("tags", "pluto projector lyrics,lyrics pluto projector"),
+        ])
+        .send()?
+        .json()?;
+
+    println!("{data:#}");
+    Ok(())
+}`,
+      },
+      {
+        label: 'Elixir',
+        code: `Mix.install([:req])
+
+params = [
+  tags: "pluto projector lyrics,lyrics pluto projector"
+]
+
+res = Req.get!("https://tags.notnick.io/api/v1/length", params: params)
+data = res.body
+
+IO.inspect(data)`,
       },
     ],
     response: `{
