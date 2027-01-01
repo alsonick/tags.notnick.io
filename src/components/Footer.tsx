@@ -113,7 +113,17 @@ export const Footer = () => {
         </div>
       </div>
       <div className="mt-12 border-t pt-6 text-sm text-gray-500 dark:text-gray-400">
-        <p>© {new Date().getFullYear()} Nicholas Njoki · MIT License</p>
+        <p>
+          © {new Date().getFullYear()}{' '}
+          <Link
+            className="transition-colors hover:text-black dark:hover:text-white"
+            href="https://notnick.io"
+            target="_blank"
+          >
+            Nicholas Njoki
+          </Link>{' '}
+          · MIT License
+        </p>
       </div>
 
       <FeedbackModal open={feedbackOpen} onOpenChange={setFeedbackOpen} />
