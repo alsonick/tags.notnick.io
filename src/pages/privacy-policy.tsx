@@ -1,6 +1,6 @@
 import { NoSupportedSizeScreenMessage } from '@/components/NoSupportedSizeScreenMessage';
 import { PageHeader } from '@/components/PageHeader';
-import { BackLink } from '@/components/BackLink';
+import { GoBackLink } from '@/components/GoBackLink';
 import { FiDownload } from 'react-icons/fi';
 import { MainWrapper } from '@/components/MainWrapper';
 import { Container } from '@/components/Container';
@@ -117,7 +117,7 @@ export default function PrivacyPolicy() {
           </div>
         </section>
         <div className="mt-16">
-          <BackLink href="/" text="Go back home" />
+          <GoBackLink />
         </div>
         <Footer />
       </MainWrapper>

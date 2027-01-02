@@ -5,6 +5,7 @@ import { ADDITIONAL_FORMATS } from '@/lib/additional-formats';
 import { MainWrapper } from '@/components/MainWrapper';
 import { Container } from '@/components/Container';
 import { PageHeader } from '@/components/PageHeader';
+import { GoBackLink } from '@/components/GoBackLink';
 import { FormatList } from '@/types/format-list';
 import { FORMAT_LIST } from '@/lib/format-list';
 import { FiArrowRight } from 'react-icons/fi';
@@ -56,6 +57,9 @@ export default function Format() {
           {ADDITIONAL_FORMAT_LIST.map((format) => (
             <FormatCard format={format} key={format.slug} />
           ))}
+        </div>
+        <div className="mt-12">
+          <GoBackLink />
         </div>
         <Footer />
       </MainWrapper>

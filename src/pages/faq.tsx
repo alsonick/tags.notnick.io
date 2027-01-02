@@ -5,7 +5,7 @@ import { Container } from '@/components/Container';
 import { Badge } from '@/components/shadcn/badge';
 import { Footer } from '@/components/Footer';
 import { PageHeader } from '@/components/PageHeader';
-import { BackLink } from '@/components/BackLink';
+import { GoBackLink } from '@/components/GoBackLink';
 import { Nav } from '@/components/Nav';
 import { Seo } from '@/components/Seo';
 import { Tag } from '@/components/Tag';
@@ -265,7 +265,7 @@ export default function FAQ() {
           </div>
           <FeedbackModal open={feedbackOpen} onOpenChange={setFeedbackOpen} />
           <div className="mt-12">
-            <BackLink href="/" text="Go back home" />
+            <GoBackLink />
           </div>
         </div>
         <Footer />

@@ -11,6 +11,7 @@ import { FiArrowRight, FiCode, FiEdit3, FiMail, FiServer, FiSliders, FiUnlock } 
 import { CodeBlock } from '@/components/documentation/ui/CodeBlock';
 import { buttonVariants } from '@/components/Button';
 import { FaDiscord } from 'react-icons/fa6';
+import { GoBackLink } from '@/components/GoBackLink';
 import { InfoCards } from '@/components/InfoCards';
 import { Container } from '@/components/Container';
 import { Badge } from '@/components/shadcn/badge';
@@ -191,6 +192,9 @@ export default function Documentation() {
                 </div>
               </div>
             </DocumentationSection>
+            <div className="mt-16">
+              <GoBackLink />
+            </div>
           </div>
         </div>
         <Footer />

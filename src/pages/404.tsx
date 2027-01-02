@@ -5,6 +5,7 @@ import { buttonVariants } from '@/components/Button';
 import { FiArrowLeft, FiBook } from 'react-icons/fi';
 import { Footer } from '@/components/Footer';
 import { Nav } from '@/components/Nav';
+import { goBack } from '@/lib/go-back';
 import Head from 'next/head';
 import Link from 'next/link';
 
@@ -31,8 +32,8 @@ export default function NotFound() {
             <Link className={buttonVariants({ variant: 'secondary' })} href="/documentation">
               <FiBook /> Documentation
             </Link>
-            <Link className={buttonVariants()} href="/">
-              <FiArrowLeft /> Go back home
+            <Link className={buttonVariants()} href="/" onClick={goBack}>
+              <FiArrowLeft /> Go back
             </Link>
           </div>
         </div>
