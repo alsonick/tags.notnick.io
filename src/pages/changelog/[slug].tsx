@@ -68,9 +68,9 @@ export default function ChangelogDetail({
             </Link>
           )}
         </div>
-        <h1 className="text-4xl font-black tracking-tight mt-2">{entry.title}</h1>
+        <h1 className="text-4xl font-black tracking-tight mt-4">{entry.title}</h1>
         {entry.contributors.length > 0 && (
-          <p className="text-sm text-gray-500 dark:text-gray-400 mt-2">
+          <p className="text-sm text-gray-500 dark:text-gray-400 mt-3">
             Contributors:{' '}
             {entry.contributors.map((contributor, index) => (
               <span className="font-medium text-gray-800 dark:text-gray-300" key={contributor.name}>
@@ -91,7 +91,7 @@ export default function ChangelogDetail({
             ))}
           </p>
         )}
-        <div className="mt-8 border-t pt-4 text-gray-700 dark:text-gray-300 mb-auto">
+        <div className="mt-8 border-t pt-8 text-gray-700 dark:text-gray-300 mb-auto">
           <ChangelogMarkdown content={entry.content} />
           <div className="flex gap-4 rounded-xl border border-brand-200 bg-brand-50/60 p-6 mt-12 dark:border-brand-900 dark:bg-brand-950/30">
             <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-brand-100 text-brand-700 dark:bg-brand-500/15 dark:text-brand-400">
@@ -143,9 +143,6 @@ export default function ChangelogDetail({
             ) : null}
           </nav>
         ) : null}
-        <div className="mt-10">
-          <BackLink href="/changelog" text="Go back to the changelog" />
-        </div>
         <Footer />
       </MainWrapper>
     </Container>

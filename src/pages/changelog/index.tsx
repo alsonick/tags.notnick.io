@@ -8,7 +8,7 @@ import { InfoCards } from '@/components/InfoCards';
 import { Container } from '@/components/Container';
 import { Footer } from '@/components/Footer';
 import { PageHeader } from '@/components/PageHeader';
-import { BackLink } from '@/components/BackLink';
+import { GoBackLink } from '@/components/GoBackLink';
 import { FiCalendar, FiClock, FiLayers } from 'react-icons/fi';
 import { GetStaticProps } from 'next';
 import { Nav } from '@/components/Nav';
@@ -112,7 +112,7 @@ export default function Changelog({ entries }: { entries: ChangelogEntry[] }) {
               ))}
             </div>
             <div className="mt-16">
-              <BackLink href="/" text="Go back home" />
+              <GoBackLink />
             </div>
           </div>
         </div>

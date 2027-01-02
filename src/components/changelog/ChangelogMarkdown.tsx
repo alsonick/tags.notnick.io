@@ -1,6 +1,8 @@
-import { AlertCircle, Bug, Sparkles } from 'lucide-react';
+import { AlertCircle, Bug, RefreshCw, Sparkles, TrendingUp } from 'lucide-react';
 import { Children, ReactNode } from 'react';
-import ReactMarkdown from 'react-markdown';
+import ReactMarkdown, { Components } from 'react-markdown';
+import { CollapsibleList } from './CollapsibleList';
+import { cn } from '@/lib/utils';
 import Link from 'next/link';
 
 const textFromChildren = (children: ReactNode): string =>
@@ -8,52 +10,84 @@ const textFromChildren = (children: ReactNode): string =>
     .map((child) => (typeof child === 'string' ? child : ''))
     .join('');
 
-// Picks an icon for a section based on its heading, e.g. "Bug fixes" gets a bug.
+// The first match wins, and anything unmatched (e.g. "What's new") falls back to DEFAULT_SECTION.
+const SECTION_STYLES = [
+  {
+    keyword: 'break',
+    icon: AlertCircle,
+    className: 'bg-red-100 text-red-700 dark:bg-red-500/15 dark:text-red-400',
+  },
+  {
+    keyword: 'fix',
+    icon: Bug,
+    className: 'bg-amber-100 text-amber-700 dark:bg-amber-500/15 dark:text-amber-400',
+  },
+  {
+    keyword: 'improve',
+    icon: TrendingUp,
+    className: 'bg-violet-100 text-violet-700 dark:bg-violet-500/15 dark:text-violet-400',
+  },
+  {
+    keyword: 'change',
+    icon: RefreshCw,
+    className: 'bg-blue-100 text-blue-700 dark:bg-blue-500/15 dark:text-blue-400',
+  },
+];
+
+const DEFAULT_SECTION = {
+  icon: Sparkles,
+  className: 'bg-brand-100 text-brand-700 dark:bg-brand-500/15 dark:text-brand-400',
+};
+
+// Gives a section an icon and color based on its heading, e.g. "Bug fixes" gets an amber bug.
 const SectionIcon = ({ heading }: { heading: string }) => {
   const text = heading.toLowerCase();
-  const Icon = text.includes('break')
-    ? AlertCircle
-    : text.includes('fix') || text.includes('improve')
-    ? Bug
-    : Sparkles;
+  const { icon: Icon, className } = SECTION_STYLES.find(({ keyword }) => text.includes(keyword)) ?? DEFAULT_SECTION;
 
   return (
-    <span className="bg-brand-100 text-brand-700 dark:bg-brand-500/15 dark:text-brand-400 rounded-full w-8 h-8 flex items-center justify-center mr-4 shrink-0">
-      <Icon className="w-4 h-4" />
+    <span className={cn('flex h-7 w-7 shrink-0 items-center justify-center rounded-lg', className)}>
+      <Icon className="h-4 w-4" />
     </span>
   );
 };
 
+// Defined once so re-renders don't remount the lists and lose their expanded state.
+const MARKDOWN_COMPONENTS: Components = {
+  h2: ({ children }) => (
+    <h2 className="mt-10 flex items-center gap-3 text-lg font-semibold text-black first:mt-0 dark:text-white">
+      <SectionIcon heading={textFromChildren(children)} />
+      {children}
+    </h2>
+  ),
+  h3: ({ children }) => <h3 className="text-base font-semibold text-black dark:text-white mt-6 ml-10">{children}</h3>,
+  p: ({ children }) => <p className="mt-4 first:mt-0">{children}</p>,
+  ul: ({ children }) => <CollapsibleList>{children}</CollapsibleList>,
+  ol: ({ children }) => <ol className="mt-3 ml-10 flex list-decimal flex-col gap-2">{children}</ol>,
+  li: ({ children }) => <li>{children}</li>,
+  code: ({ children }) => (
+    <code className="inline-block max-w-full rounded-md border bg-gray-50 px-1.5 font-mono text-[0.875em] leading-normal text-gray-800 dark:bg-neutral-900 dark:text-gray-200">
+      {children}
+    </code>
+  ),
+  a: ({ href, children }) => (
+    <Link className="link" href={href ?? '#'}>
+      {children}
+    </Link>
+  ),
+  // eslint-disable-next-line @next/next/no-img-element
+  img: ({ src, alt }) => (
+    <img
+      className="mt-6 w-full h-auto rounded-lg border shadow-sm"
+      src={typeof src === 'string' ? src : ''}
+      alt={alt ?? ''}
+    />
+  ),
+};
+
 export const ChangelogMarkdown = ({ content }: { content: string }) => {
   return (
-    <ReactMarkdown
-      components={{
-        h2: ({ children }) => (
-          <h2 className="flex items-center text-lg font-semibold text-black dark:text-white mt-10 first:mt-0">
-            <SectionIcon heading={textFromChildren(children)} />
-            {children}
-          </h2>
-        ),
-        h3: ({ children }) => <h3 className="text-base font-semibold text-black dark:text-white mt-6 ml-12">{children}</h3>,
-        p: ({ children }) => <p className="mt-4">{children}</p>,
-        ul: ({ children }) => <ul className="list-disc mt-3 ml-16">{children}</ul>,
-        ol: ({ children }) => <ol className="list-decimal mt-3 ml-16">{children}</ol>,
-        li: ({ children }) => <li className="mt-1">{children}</li>,
-        code: ({ children }) => (
-          <code className="bg-gray-100 dark:bg-neutral-800 rounded px-1.5 py-0.5 text-base font-mono">{children}</code>
-        ),
-        a: ({ href, children }) => (
-          <Link className="link" href={href ?? '#'}>
-            {children}
-          </Link>
-        ),
-        // eslint-disable-next-line @next/next/no-img-element
-        img: ({ src, alt }) => (
-          <img className="mt-4 w-full h-auto rounded-lg border shadow-sm" src={typeof src === 'string' ? src : ''} alt={alt ?? ''} />
-        ),
-      }}
-    >
-      {content}
-    </ReactMarkdown>
+    <div className="leading-relaxed">
+      <ReactMarkdown components={MARKDOWN_COMPONENTS}>{content}</ReactMarkdown>
+    </div>
   );
 };

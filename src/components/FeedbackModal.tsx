@@ -6,14 +6,7 @@ import { useEffect, useRef, useState } from 'react';
 import { cn } from '@/lib/utils';
 import { Button } from './Button';
 import { Select } from './Select';
-import {
-  Dialog,
-  DialogClose,
-  DialogContent,
-  DialogDescription,
-  DialogHeader,
-  DialogTitle,
-} from './shadcn/dialog';
+import { Dialog, DialogClose, DialogContent, DialogDescription, DialogHeader, DialogTitle } from './shadcn/dialog';
 
 export const FEEDBACK_BODY_CHARACTER_LIMIT = 500;
 
@@ -25,7 +18,8 @@ interface Props {
   onOpenChange: (open: boolean) => void;
 }
 
-const labelClassName = 'text-base font-medium text-black dark:text-white';
+const labelClassName = 'text-sm font-medium text-black dark:text-white';
+const compactFieldClassName = 'h-9 px-3 text-sm';
 
 export const FeedbackModal = ({ open, onOpenChange }: Props) => {
   const [email, setEmail] = useState('');
@@ -93,7 +87,9 @@ export const FeedbackModal = ({ open, onOpenChange }: Props) => {
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className={cn('max-h-[calc(100dvh-2rem)] overflow-y-auto', success && 'w-fit px-10')}>
+      <DialogContent
+        className={cn('max-h-[calc(100dvh-2rem)] max-w-md gap-4 overflow-y-auto p-5', success && 'w-fit px-10')}
+      >
         {success ? (
           <div className="flex flex-col items-center py-4 text-center">
             <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-brand-100 dark:bg-brand-500/15">
@@ -104,16 +100,16 @@ export const FeedbackModal = ({ open, onOpenChange }: Props) => {
           </div>
         ) : (
           <>
-            <DialogHeader className="pr-8">
-              <DialogTitle className="tracking-tight">Share your feedback</DialogTitle>
-              <DialogDescription>Found a bug or have an idea?</DialogDescription>
+            <DialogHeader className="gap-0 pr-8">
+              <DialogTitle className="font-semibold tracking-normal">Share your feedback</DialogTitle>
+              <DialogDescription className="text-sm">Found a bug or have an idea?</DialogDescription>
             </DialogHeader>
 
-            <form ref={formRef} onSubmit={handleSubmit} className="flex flex-col gap-5">
-              <label className="flex flex-col gap-1.5">
+            <form ref={formRef} onSubmit={handleSubmit} className="flex flex-col gap-3">
+              <label className="flex flex-col gap-1">
                 <span className={labelClassName}>Email</span>
                 <div className="relative">
-                  <FiMail className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-gray-400 dark:text-neutral-500" />
+                  <FiMail className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 dark:text-neutral-500" />
                   <Input
                     type="email"
                     value={email}
@@ -124,8 +120,10 @@ export const FeedbackModal = ({ open, onOpenChange }: Props) => {
                     aria-invalid={showEmailError}
                     required
                     className={cn(
-                      'pl-10',
-                      showEmailError && 'border-red-400 focus:border-red-500 focus:ring-red-500/15 dark:border-red-500/60'
+                      compactFieldClassName,
+                      'pl-9',
+                      showEmailError &&
+                        'border-red-400 focus:border-red-500 focus:ring-red-500/15 dark:border-red-500/60'
                     )}
                   />
                 </div>
@@ -134,17 +132,21 @@ export const FeedbackModal = ({ open, onOpenChange }: Props) => {
                 ) : null}
               </label>
 
-              <label className="flex flex-col gap-1.5">
+              <label className="flex flex-col gap-1">
                 <span className={labelClassName}>What&apos;s this about?</span>
                 <Select
+                  className={cn(compactFieldClassName, 'pr-9')}
                   value={category}
                   onChange={setCategory}
                   options={FEEDBACK_OPTIONS.map(({ label }) => ({ value: label, text: label }))}
                 />
               </label>
 
-              <label className="flex flex-col gap-1.5">
-                <span className={labelClassName}>Feedback</span>
+              <label className="flex flex-col gap-1">
+                <div className="flex items-center justify-between">
+                  <span className={labelClassName}>Feedback</span>
+                  <CharacterLimit count={body.length} limit={FEEDBACK_BODY_CHARACTER_LIMIT} />
+                </div>
                 <textarea
                   value={body}
                   onChange={(e) => setBody(e.target.value)}
@@ -157,32 +159,29 @@ export const FeedbackModal = ({ open, onOpenChange }: Props) => {
                   }}
                   placeholder="Tell us what's on your mind..."
                   maxLength={FEEDBACK_BODY_CHARACTER_LIMIT}
-                  rows={5}
+                  rows={4}
                   required
-                  className={cn(fieldClassName, 'h-auto resize-none py-2.5')}
+                  className={cn(fieldClassName, compactFieldClassName, 'h-auto resize-none py-2')}
                 />
-                <div className="flex items-center justify-between">
-                  <span className="text-sm text-gray-400 dark:text-neutral-500">
-                    <kbd className="font-sans">⌘/Ctrl</kbd> + <kbd className="font-sans">Enter</kbd> to send
-                  </span>
-                  <CharacterLimit count={body.length} limit={FEEDBACK_BODY_CHARACTER_LIMIT} />
-                </div>
               </label>
 
               {error ? (
-                <div className="flex items-center gap-2 rounded-lg border border-red-200 bg-red-50 px-3.5 py-2.5 text-base text-red-700 dark:border-red-900/60 dark:bg-red-950/30 dark:text-red-400">
+                <div className="flex items-center gap-2 rounded-lg border border-red-200 bg-red-50 px-3 py-2 text-sm text-red-700 dark:border-red-900/60 dark:bg-red-950/30 dark:text-red-400">
                   <FiAlertCircle className="shrink-0" />
                   {error}
                 </div>
               ) : null}
 
-              <div className="flex items-center justify-end gap-2 border-t pt-5">
+              <div className="flex items-center justify-end gap-2 pt-1">
+                <span className="mr-auto text-xs text-gray-400 dark:text-neutral-500">
+                  <kbd className="font-sans">⌘/Ctrl</kbd> + <kbd className="font-sans">Enter</kbd> to send
+                </span>
                 <DialogClose asChild>
-                  <Button type="button" variant="secondary">
+                  <Button type="button" variant="secondary" className="text-sm">
                     Cancel
                   </Button>
                 </DialogClose>
-                <Button type="submit" disabled={!canSubmit} className="min-w-[7rem] disabled:opacity-40">
+                <Button type="submit" disabled={!canSubmit} className="min-w-20 text-sm disabled:opacity-40">
                   {submitting ? (
                     <>
                       <FiLoader className="animate-spin" />

@@ -2,7 +2,7 @@ import { NoSupportedSizeScreenMessage } from '@/components/NoSupportedSizeScreen
 import { MainWrapper } from '@/components/MainWrapper';
 import { Container } from '@/components/Container';
 import { PageHeader } from '@/components/PageHeader';
-import { BackLink } from '@/components/BackLink';
+import { GoBackLink } from '@/components/GoBackLink';
 import { GENRE_LIST } from '@/lib/genre-list';
 import { genreTags } from '@/lib/genre-tags';
 import { Footer } from '@/components/Footer';
@@ -49,7 +49,7 @@ export default function Genre() {
           })}
         </div>
         <div className="mt-12">
-          <BackLink href="/" text="Go back home" />
+          <GoBackLink />
         </div>
         <Footer />
       </MainWrapper>
