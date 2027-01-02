@@ -29,8 +29,8 @@ const FOOTER_COLUMNS: { heading: string; links: FooterLink[] }[] = [
     heading: 'Developers',
     links: [
       { label: 'Documentation', href: '/documentation' },
-      { label: 'Endpoints', href: '/documentation#endpoints' },
       { label: 'Discord Bot', href: '/documentation#discord-bot' },
+      { label: 'Endpoints', href: '/documentation#endpoints' },
     ],
   },
   {
@@ -122,7 +122,10 @@ export const Footer = () => {
           >
             Nicholas Njoki
           </Link>{' '}
-          · MIT License
+          ·{' '}
+          <Link className="transition-colors hover:text-black dark:hover:text-white" href="/license">
+            MIT License
+          </Link>
         </p>
       </div>
 

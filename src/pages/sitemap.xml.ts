@@ -4,7 +4,7 @@ import { GetServerSideProps } from 'next';
 
 const SITE_URL = 'https://tags.notnick.io';
 
-const STATIC_PATHS = ['/', '/faq', '/format', '/genre', '/documentation', '/changelog', '/privacy-policy'];
+const STATIC_PATHS = ['/', '/faq', '/format', '/genre', '/documentation', '/changelog', '/privacy-policy', '/license'];
 
 interface SitemapUrl {
   path: string;

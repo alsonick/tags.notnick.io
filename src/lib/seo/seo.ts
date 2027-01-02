@@ -11,6 +11,11 @@ export const seo = {
       description: '',
       heading: 'Privacy Policy',
     },
+    license: {
+      title: 'MIT License | Lyrics Tags Generator',
+      description: '',
+      heading: 'MIT License',
+    },
     faq: {
       title: 'Frequently Asked Questions | Lyrics Tags Generator',
       description: '',
